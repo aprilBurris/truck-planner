@@ -11,7 +11,7 @@ async function getForecast() {
         console.log("Asking for:", url);
     
         results.textContent = "";
-        statusText.textContent = "Loading forecast..."
+        statusText.textContent = "Loading forecast...";
     
         const response = await fetch(url);
 
@@ -25,18 +25,20 @@ async function getForecast() {
         console.log(data);
 
 
-
         for (let i = 0; i < data.daily.time.length; i++) {
         const row = document.createElement("li");
         row.className = "list-group-item";
-        row.textContent = `Date: ${data.daily.time[i]}High Temp: ${data.daily.temperature_2m_max[i]}/u00B0F Precipitation: ${data.daily.precipitation_probability_max}% chance of rain`;
+        row.textContent = `Date: ${data.daily.time[i]} High Temp: ${data.daily.temperature_2m_max[i]}\u00B0F Precipitation: ${data.daily.precipitation_probability_max[i]}% chance of rain`;
         results.appendChild(row);
     }
-}
+    
+    statusText.textContent = `Showing ${daysBox.value}-day forecast`;
 
-    } catch (error) {
-        
-    }
+} catch (error) {
+    console.log(error);
+    statusText.textContent = "Something went wrong. Check the console.";
+ }
+}
 
 forecastBtn.addEventListener("click", getForecast);
 
